@@ -1,0 +1,42 @@
+# Default configuration for CARLA Simulation Recording & Replay
+#
+# Override any value via command-line arguments to the scripts.
+
+# ── Connection ──────────────────────────────────────────────────────
+server:
+  host: "localhost"
+  port: 2000
+  timeout: 30.0
+
+# ── Recording ───────────────────────────────────────────────────────
+recording:
+  filename: "recording.rec"
+  additional_data: false      # extended data (bounding boxes, kinematics)
+  duration: 30.0              # scenario duration in seconds
+
+# ── Traffic Scenario ────────────────────────────────────────────────
+traffic:
+  num_vehicles: 30
+  num_walkers: 10
+  tm_port: 8000
+  seed: null                  # null = random seed
+  synchronous: true
+  fixed_delta_seconds: 0.05   # 20 simulation FPS
+
+# ── Replay ──────────────────────────────────────────────────────────
+replay:
+  start_time: 0.0             # seconds from start (negative = from end)
+  duration: 0.0               # 0 = full recording
+  follow_id: 0                # 0 = free camera
+  follow_ego: true            # auto-detect hero vehicle
+  time_factor: 1.0            # 1.0 = normal speed
+  fps: 20
+
+# ── Event Queries ───────────────────────────────────────────────────
+queries:
+  collisions:
+    type1: "any"              # v, w, h, t, o, a (or full names)
+    type2: "any"
+  blocked:
+    min_time: 30.0            # seconds stationary to be "blocked"
+    min_distance: 10.0        # centimeters movement threshold
